@@ -1,0 +1,468 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\mathcal D}
+\newcommand{\fL}{\mathcal L}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\setlength{\emergencystretch}{2em}
+\title{The cost of one shared label under two simultaneous errors}
+\author{Dynamicism}
+\date{December 13, 2026}
+\hypersetup{pdftitle={The cost of one shared label under two simultaneous errors},pdfauthor={Dynamicism}}
+\begin{document}
+\raggedbottom
+\maketitle
+\begin{abstract}
+We prove that the exact asymptotic pairwise wire cost survives both
+a vanishing relative Frobenius error and an unbounded error divisible by
+$2^q$ when the dyadic denominator exponent $b$ satisfies $b/q\to0$,
+even for sums of $d^{o(1)}$ differently wired networks for an alphabet of size $d$.
+The target is one common label at all sites in a fixed finite metric.
+We use a laminar optimal cut dual to choose commuting tests on tensor
+powers. A scaled product of the tests gives an integer polynomial
+with controlled coefficients and high order of vanishing.
+For the unit square with its center the resulting price is
+$(3+\sqrt2)/2$ per bit. The hull price is $2$.
+Theorem~1 has a Lean proof. This AI-generated preprint has not received human peer review.
+\end{abstract}
+
+\section{Statement and scope}
+Use binary logarithms. Fix $k\ge2$ distinct sites, with metric edge costs
+$\ell_e$. A wire of dimension $a$ is a diagonal tensor between its endpoints
+and costs $\ell_e\log a$. A network is a product of wires followed by complex
+linear maps applied separately at each site. A wire may be absent. Write
+\[
+ C_2=\min_{x\ge0}\left\{\sum_e\ell_e x_e:
+ \sum_{e\in\delta A}x_e\ge1\quad(\varnothing\ne A\subsetneq[k])\right\}.
+\]
+Here $\delta A$ consists of edges with one endpoint in $A$.
+All unordered pairs are available. A network's cost is the sum of its wire costs.
+All integrality conditions below are entrywise over $\Z$.
+
+\begin{theorem}\label{main}
+For any sequence of positive integers $d\to\infty$, write
+$\D_d=\sum_{i=1}^d e_i^{\otimes k}$ for the unit (GHZ) tensor.
+Suppose at each index
+\[
+ \D_d=Z+G+E,\qquad 2^b Z\text{ integral},\qquad G\in2^q\Z^{d^k},
+ \qquad \norm{E}_F\le\epsilon\sqrt d ,
+\]
+where $b\ge0$, $q\ge1$ are integers, $b/q\to0$, and $0\le\epsilon\to0$.
+If $Z$ is a sum of $s\ge1$ network outputs of costs $c_j$, then
+\[
+ R:=\sum_{j=1}^s 2^{c_j/C_2}\ge d^{1-o(1)}.
+\]
+In particular if $\log s=o(\log d)$, then
+$\max_j c_j\ge C_2\log d-o(\log d)$.
+\end{theorem}
+
+All parameters and networks except the metric may vary along the sequence.
+The first bound means that for every $\delta>0$, eventually $R\ge d^{1-\delta}$. The
+summands can have complex entries even though their sum is dyadic.
+
+\section{Comparison with known bounds}
+\paragraph{Exact cost.}
+For a single exact network, every flattening of $\D_d$ has rank $d$
+across a nontrivial cut. Hence the log dimensions divided by $\log d$
+give a feasible cover for $d>1$. Conversely, take a rational optimal
+vertex $x$ of the cover LP (its constraints are rational) and clear its
+denominators by $M$. Put $Mx_e$ binary wires on each edge. The resulting
+multigraph has minimum cut at least $M$. By Vrana and Christandl
+\cite[Theorem~1]{vc}, $n$ copies yield at least $nM-o(n)$ common bits
+by exact local restriction at cost $nMC_2$. Rounding the number of bits
+and restricting to smaller alphabets preserves the limiting rate.
+Thus $C_2$ is the exact asymptotic cost per bit for one exact network.
+For exact sums, (1) below gives $R\ge d$ since the diagonal has
+partition rank $d$ \cite[Lemma~11]{naslund}. For metric costs $C_2$
+also equals half the Held--Karp subtour bound \cite[Theorem~6]{gb}
+for $k\ge3$.
+
+\paragraph{Two errors.}
+OpenAI's \emph{Arithmetic tensor geometry} (ATG) \cite[Corollary~1.2]{atg}
+treats products of shared indices. For one planar label of size $a$,
+its corollary gives $\max_j c_j\ge n\Delta\log a-o(n)$ on $n$ copies
+with $2^{o(n)}$ summands and the two errors of Theorem~\ref{main}.
+Here $\Delta$ is the half-perimeter of the convex hull. ATG's Theorem~1.1 and
+direct-sum identity already give the sum bound with $\Delta$ in place
+of $C_2$. Its single-cut rank estimate (Theorem~2.1) also suffices for a single network,
+by applying it to each cut. The issue for a sum is that the summand
+accounting for the rank may depend on the cut \cite[Section~2]{atg}.
+Here we recover $C_2$ for arbitrary fixed finite metrics in that setting.
+We treat one common label throughout.
+
+On the unit square with a center site, a half-weight tour inserting the
+center between adjacent corners costs $3/2+1/\sqrt2$. Singleton cut
+weights $1/2$ at the corners and $(\sqrt2-1)/2$ at the center
+match this cost and respect every edge. Thus $C_2=(3+\sqrt2)/2>2=\Delta$.
+Even relocating these sites to any Euclidean dimension without increasing
+any wire length cannot increase the flat price. Indeed ATG's flat diagonal
+law (Theorem~4.2) gives $\sqrt{2\pi}\,\mathbb E\max_i\langle g,x_i\rangle$ for standard
+Gaussian $g$. The increment variances are squared distances, so this
+follows from the Sudakov--Fernique comparison \cite[Theorem~10.18]{tropp}.
+This comparison concerns only direct applications of the flat bound.
+
+\section{Choosing the cuts}
+By finite LP duality take nonnegative weights $y_A$ on cuts summing to $C_2$,
+with total weight on cuts separating the endpoints of any edge $e$ at most $\ell_e$.
+Orient the cuts away from a fixed root. Among optima maximize
+$\sum_A y_A |A|^2$ (the feasible set is compact). If two positive sets
+$A,B$ intersect and neither contains the other, shift the smaller weight
+from both to $A\cap B,A\cup B$. Both are valid cuts. Edgewise cut
+submodularity preserves feasibility and the potential increases by the
+shift times $2|A\setminus B|\,|B\setminus A|$. Thus the positive support
+$\fL$ is laminar: any two sets are nested or disjoint. Write $L=|\fL|\ge1$. In fact
+$L\le 2k-3$. Adjoin the nonroot singletons and the whole nonroot set.
+The inclusion tree has $k-1$ leaves and at least two children at each
+internal node.
+
+For network $j$, let $u_j(A)$ be its sum of crossing log dimensions.
+Then $\sum_A y_Au_j(A)\le c_j$, so choose $A_j\in\fL$ with
+$u_j(A_j)\le c_j/C_2$. Expanding its crossing indices gives flattening rank
+at most $2^{u_j(A_j)}$ on this cut. Hence
+\[
+ Z=\sum_{A\in\fL} Z_A,\qquad
+ \sum_{A\in\fL}\rank_A Z_A\le \sum_j 2^{c_j/C_2},
+ \tag{1}
+\]
+where $Z_A$ sums the outputs assigned to $A$. The $Z_A$ need not be rational.
+Root orientation can turn a singleton into its complement,
+without changing rank.
+
+\newpage
+\paragraph{Ordinary quantum functionals.}
+For $\theta_A=y_A/C_2$ the noncrossing upper quantum functional
+$F^\theta$ of \cite{cvz} already satisfies
+$F^\theta(Z)\le\sum_j\prod_{A\in\fL}\rank_A(Z_j^{\rm net})^{\theta_A}
+\le R$, where $Z_j^{\rm net}$ is network output $j$.
+Use the restriction from a direct sum and \cite[Theorem~6.8]{vz}.
+When $G=0$, normalizing $Z$ gives a state within trace distance
+$O(\epsilon)$ of the normalized diagonal, also after any partial trace.
+The entropy continuity bound \cite{aud} gives at least
+$\log d-o(\log d)$ entropy across each cut since $k$ is fixed.
+Thus $F^\theta(Z)\ge d^{1-o(1)}$ by \cite[Theorem~3.24]{cvz}.
+An unbounded divisible $G$ removes this proximity guarantee for $Z$.
+We instead test the nearby tensor $Z+G$ and exploit divisibility.
+
+\section{The high-precision argument}
+\begin{lemma}\label{high}
+Suppose $\D_d=Z+G+E$, $2^b Z$ is integral, $G\in2^q\Z^{d^k}$,
+$\norm{E}_F\le\epsilon\sqrt d$, with integers $b\ge0$ and $q\ge1$.
+Let $Z=\sum_{A\in\fL} Z_A$ with $\fL$ any nonempty
+laminar family of nonempty proper subsets, $L=|\fL|$.
+Set $t=4Ld^3$, $m=2d^3$, $H=\lceil 1+\frac12\log d+2L\log t\rceil$.
+For an integer $1\le r\le 2^{-40L}d$, suppose $\epsilon\le2^{-20L}$ and
+$\rank_A Z_A\le r$ for each $A\in\fL$. Then $q\le b+2H$.
+\end{lemma}
+
+\begin{proof}
+Put $B=Z+G=\D_d-E$. We construct a homogeneous integer polynomial
+$F$ of degree $t$ in the entries, with coefficient $\ell_1$ norm at most
+$(t!)^{2L}$. It will be nonzero at $B$ and vanish to order at least $t/2$
+on all sums of the form above.
+
+\paragraph{Local tests.}
+For a cut $A$ let $V_A=(\C^d)^{\otimes |A|}$. In $V_A^{\otimes t}$ let $W_A$
+be the span of simple slot tensors with at least $m$ slots in some
+common subspace of dimension at most $r$. The slots and subspace may vary
+between spanning tensors. Write $P_A$ for orthogonal projection onto
+$W_A^\perp$, extended by the identity on the complement legs.
+The span $W_A$ is invariant under all $M^{\otimes t}$, $M\in\operatorname{End}(V_A)$,
+and under slot permutations. The same holds for the orthogonal complement
+by taking adjoints. By Schur--Weyl duality \cite{sw}, $P_A$ belongs to the
+image of the complex permutation algebra of $S_t$ on the $A$ slots.
+It commutes with this image, so it is the image of a sum of primitive
+central idempotents (choose zero on missing blocks). In particular
+\[
+ t!P_A=\sum_{\pi\in S_t} a_{A,\pi}\,\pi_A,\qquad
+ a_{A,\pi}=\sum_{\lambda\ {\rm selected}}
+ f^\lambda\chi^\lambda(\pi^{-1})\in\Z,\qquad |a_{A,\pi}|\le t!.
+\]
+Here $f^\lambda$ is the dimension of the irreducible character
+$\chi^\lambda$. Symmetric group characters are integers, their absolute
+values are bounded by their degrees, and $\sum_\lambda(f^\lambda)^2=t!$.
+For integrality one can also observe that every Galois conjugate of a character
+value is the value on a coprime power of the permutation, hence unchanged
+by cycle type. A rational algebraic integer is an integer.
+
+If $A\subset A'$ then every permutation of the $A'$ slots conjugates
+$\pi_A$ by the same relabelling of slots. Since the coefficients are class
+functions it commutes with $P_A$. Disjoint cuts commute by disjoint support.
+This is the standard noncrossing commutation argument
+\cite[Lemma~3.2]{cvz}, in its full tensor-space form \cite[Lemma~6.7(ii)]{vz}.
+Thus $P=\prod_{A\in\fL}P_A$ is a product of commuting projections.
+Each coordinate of $(t!)^L P X^{\otimes t}$ is an integer polynomial
+of the required degree and coefficient bound, by multiplying the sums.
+
+\paragraph{Survival of the perturbed diagonal.}
+We prove $PB^{\otimes t}\ne0$. Expand $B^{\otimes t}$ in $\D_d$ and $-E$.
+Fix a term $Y$ containing $j$ errors and $n=t-j$ diagonals.
+For $j<m/2$ let $Q$ project the $A$ side in the $n$ diagonal slots
+onto the $d$-dimensional span of $e_i^{\otimes |A|}$ in each slot.
+Leave all other factors unchanged. Then $QY=Y$.
+For unit $w$ in the range of $1-P_A$, $\langle w,Y\rangle=\langle Qw,Y\rangle$
+and $\norm{Qw}\le1$. The vector $Qw$ lies in $U$ on those $n$ slots
+tensored with unrestricted remaining factors, where $U\subset(\C^d)^{\otimes n}$
+is the span of simple tensors with at least $m-j$ slots in a common subspace of dimension at most $r$.
+Indeed, the same projection acts on every surviving diagonal slot.
+This inclusion of spans requires no commutation between $Q$ and $P_A$.
+
+For $a=m-j$, fix exactly $a$ such positions. Choose the corresponding
+vectors among columns of one variable $d$ by $r$ matrix using multilinearity.
+There are $r^a$ choices, and $d^{n-a}$ basis choices elsewhere.
+For each choice the resulting vector polynomial lies in the span of
+its at most $(t+1)^{dr}$ coefficient vectors. Consequently
+\[
+ \dim U\le 2^t(t+1)^{dr}r^{m-j}d^{n-m+j}.
+\]
+The normalized diagonal slots are maximally entangled across the cut
+on their $d^n$ labels. The squared norm fraction projected into $U$ is
+$\dim U/d^n$, by orthonormality on the other side. Taking the supremum
+over $w$ gives
+\[
+ \norm{(1-P_A)Y}\le
+ d^{t/2}\epsilon^j\,2^{t/2}(t+1)^{dr/2}(r/d)^{m/4}.
+\]
+For $j\ge m/2$ use $d^{t/2}\epsilon^{m/2}$ instead. Therefore
+\[
+ d^{-t/2}\norm{(1-P_A)B^{\otimes t}}
+ \le 2^t\left[2^{t/2}(t+1)^{dr/2}(r/d)^{m/4}+\epsilon^{m/2}\right]
+ \le 2^{-3t}.
+\]
+Indeed $d\ge2^{40L}$ implies $t+1\le d^5$ and $5\log d\le d$,
+so $(dr/2)\log(t+1)\le t/8$. Both small powers in brackets
+are at most $2^{-5t}$ before the prefactors. Telescoping the contractions
+costs at most $L2^{-3t}d^{t/2}<(1-\epsilon)^td^{t/2}\le\norm{B^{\otimes t}}$.
+Choose a coordinate polynomial $F$ as above with $F(B)\ne0$.
+
+\paragraph{Vanishing and arithmetic.}
+Expand $F(Z+uX)$ in a formal variable $u$. A slot word with fewer than
+$t/2$ copies of $X$ has at least $m$ copies of some $Z_A$ since $Lm=t/2$.
+Expand these copies across cut $A$ in their common left support of dimension
+at most $r$. The word is killed by $P_A$, hence by $P$ by commutation.
+Thus all coefficients below $t/2$ are zero for arbitrary $X$.
+The same applies after scaling $Z$ by $2^b$.
+
+Evaluate at $2^bB=2^b Z+2^{b+q}(G/2^q)$. The two unscaled inputs
+$2^b Z,G/2^q$ are integral. Regrouping first by powers of $u$ ensures
+integer coefficients despite the complex decomposition of $Z$. We obtain
+\[
+ 2^{(b+q)t/2}\le |F(2^bB)|
+ \le (t!)^{2L}\big(2^b\,2\sqrt d\big)^t\le 2^{(b+H)t}.
+\]
+This gives the asserted inequality.
+\end{proof}
+
+\section{Small denominators and completion of the proof}
+Partition rank counts product terms across arbitrary nontrivial bipartitions,
+allowing the bipartition to vary \cite{naslund}. When $q\le b+2H$, Lemma~\ref{high}
+gives no obstruction. The next bound handles this regime.
+
+\begin{lemma}\label{low}
+Suppose $\D_d=Z+G+E$, $2^b Z$ is integral, $G\in 2^q\Z^{d^k}$,
+$\norm{E}_F\le\epsilon\sqrt d$, with integers $b\ge0$ and $q\ge1$.
+For $\epsilon<1$ and $a=1-\epsilon^2$,
+$\pr_{\C}(Z)\ge da^2/(a+2\epsilon^2 4^b)$.
+\end{lemma}
+\begin{proof}
+Discard labels with diagonal error of absolute value at least one. Let $v\ge ad$ be the number remaining. Each nonzero off-diagonal error on the remaining labels
+has magnitude at least $2^{-b}$. For each such tuple insert an edge
+between any two different labels in it. There are at most $\epsilon^2 d4^b$
+edges. In a random ordering, keep vertices preceding all their neighbors.
+The expected count is $\sum_i(1+\deg i)^{-1}\ge v^2/(v+2\epsilon^2d4^b)$
+by Cauchy--Schwarz. Choose such an independent set with size $p$ at least
+the claimed bound. Restrict all legs to it. Off-diagonal errors now vanish.
+
+Every retained diagonal of $\D_d-E$ is dyadic and strictly between zero
+and two, so its 2-adic valuation is at most zero. Subtracting $G$ preserves
+that valuation. Divide each slice of the first leg of $Z$ by its diagonal
+entry. The result has diagonal one and off-diagonals reducing to zero
+modulo two, with odd denominators in lowest terms.
+
+Contract all legs except the first against a common vector $x$. The resulting
+$p$ forms of degree $h=k-1$ reduce modulo two to $x_i^h$.
+At degree $N=p(h-1)+1$ every monomial contains some $x_i^h$.
+The matrix of degree-$N$ monomial multiples of these forms therefore has
+full row rank modulo two (multiples as columns), hence over $\C$ by a
+nonzero minor. The forms have no common nonzero complex zero.
+A partition decomposition into fewer than $p$ terms would supply fewer
+than $p$ homogeneous equations of positive degree by taking the contracted
+factor away from the first leg in each term. Identically zero equations
+may be ignored. By Krull's height theorem and the Nullstellensatz there
+is a common nonzero complex solution, contradicting the preceding conclusion.
+Local restriction and scaling cannot increase partition rank.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{main}]
+If $R\ge 2^{-40L}d$ we already have a linear
+bound. Otherwise use $r=\lfloor R\rfloor\ge1$ in Lemma \ref{high}
+for all sufficiently large $d$ in this case. It yields $q\le b+O_L(\log d)$.
+Since $b/q\to0$, this forces $b=o(\log d)$ along these indices.
+Now $\pr_\C(Z)\le\sum_A\rank_A Z_A\le R$, so Lemma \ref{low} gives
+$R\ge d^{1-o(1)}$. This covers arbitrary oscillations of the parameters.
+Finally $\log R\le\log s+(\max_j c_j)/C_2$ gives the second assertion.
+\end{proof}
+
+\paragraph{A finite rate estimate.}
+For $d\ge2$ let $n=\log d$, $K=40L$, $\eta=b/q\le1/2$ and
+$C=3+2L(3+\log(4L))$. Then $H\le Cn$ by $n\ge1$. Suppose $\epsilon\le2^{-20L}$.
+Then
+\[
+ \log R\ge n-K-8\eta Cn.
+\]
+Indeed if $\log R<n-K$, Lemma \ref{high} implies $q\le4Cn$,
+so $b\le4\eta Cn$. Lemma \ref{low} gives $\log R\ge n-4-2b$.
+In either case subtract $\log s$ to bound $\max_j c_j/C_2$ from below.
+The constants here are deliberately loose. The high-precision estimate
+can require extremely large dimensions. With the five singleton cuts of
+the square example, $r\ge1$ in Lemma~\ref{high} requires $d\ge2^{200}$.
+
+\begin{corollary}[Large modulus]\label{power}
+Under the hypotheses of Theorem \ref{main}, if also
+$q/\log d\to\infty$, then $R\ge(1-o(1))d$.
+\end{corollary}
+\begin{proof}
+Otherwise $R\le (1-\alpha)d$ along a subsequence for some fixed
+$0<\alpha<1$. Fix an integer $N$ with $(1-\alpha)^N\le 2^{-40L}$.
+Target $\D_{d^N}$, grouped by site, with approximant $Z^{\otimes N}$.
+Its network expansion has weight sum $R^N$ since costs add,
+so regroup the product networks by the same dual cuts.
+Put $B=Z+G$. The relative Euclidean error of $B^{\otimes N}$ is at most
+$(1+\epsilon)^N-1=o(1)$. The remaining error
+$B^{\otimes N}-Z^{\otimes N}$ has entries divisible by $2^{q-(N-1)b}$
+by expanding $B=Z+G$. The denominator exponent is at most $Nb$.
+Apply Lemma~\ref{high} with dimension $d^N$, exponents $Nb$ and
+$q-(N-1)b\ge1$ eventually, $r=\lfloor R^N\rfloor$ and
+error bound $(1+\epsilon)^N-1$. It gives
+$q-(N-1)b\le Nb+O_L(N\log d)$, a contradiction.
+\end{proof}
+
+\newpage
+\section{An arithmetic application}
+\begin{corollary}\label{height}
+Let $\fL$ be any nonempty laminar family of nonempty proper
+subsets of $[k]$, $L=|\fL|$, $t=4Ld^3$ and $1\le r\le 2^{-40L}d$
+an integer. Let $T$ be a tensor over a number field with
+$\norm{T-\D_d}_F\le2^{-20L}\sqrt d$ at one embedding into $\C$.
+For each place $v$ put $M_v=\max(1,\max_I|T_I|_v)$ and
+$H_+(T)=\sum_v n_v\log M_v$, with standard absolute values
+and local degree weights normalized by the field degree.
+At places $v$ of a finite set $S$, suppose $T$ is within $2^{-Q_v}$
+entrywise of a sum $\sum_{A\in\fL}T_{v,A}$ with $\rank_A T_{v,A}\le r$
+over the algebraic closure of the completion, $Q_v\ge0$.
+Use the extension of $|\cdot|_v$ there. The approximants may depend on $v$.
+Then
+\[
+ \sum_{v\in S}n_v Q_v\le 2H_+(T)+4+4L\log t .
+\]
+\end{corollary}
+\begin{proof}
+The survival argument alone selects an integral $F$ with $F(T)\ne0$.
+Its vanishing through orders below $t/2$ holds identically in the
+entries of the two rank factors per cut and the perturbation, so it
+persists in every characteristic-zero completion. At a selected infinite
+place expand around the approximant, whose entries have absolute value
+at most $2M_v$. Each monomial has at most $2^t$ terms and surviving
+degrees have at least $t/2$ perturbation factors. Thus
+$|F(T)|_v\le(t!)^{2L}2^{2t}M_v^t 2^{-tQ_v/2}$.
+At other infinite places drop the saving. At finite places use the
+ultrametric bound $M_v^t$ with the same saving when selected.
+As $F(T)$ is nonzero in the original number field, the product formula gives
+\[
+ 0\le tH_+(T)+2L\log(t!)+2t-\tfrac t2\sum_{v\in S}n_v Q_v.
+\]
+Use $\log(t!)\le t\log t$ to conclude.
+\end{proof}
+The multiplicity removes the degree factor from the height term.
+This applies to specified low-rank approximants. We do not establish the same conclusion for the general
+polynomial spectral certificates of ATG, Section~16.
+
+\paragraph{Scope of verification.}
+The Lean theorem
+\href{https://github.com/Hmbown/arithmetic-broadcast/blob/ac7b26a79b005158e091bf8cdd25ab43439de33a/lean/Main.lean}{\texttt{ArithmeticBroadcast.arithmetic\_broadcast}}
+proves both claims of Theorem~\ref{main}, including the covering LP,
+network expansion and limits. The
+\href{https://github.com/Hmbown/arithmetic-broadcast/tree/ac7b26a79b005158e091bf8cdd25ab43439de33a}{Lean 4.34.1 sources at \texttt{ac7b26a}}
+contain no proof placeholders. The main theorem and the square example
+use only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The appendix records where its proof
+differs from this exposition. The exact coding upper bound,
+the stronger large-modulus corollary and the number-field application
+are outside that formal statement.
+
+\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{atg} OpenAI. \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{Arithmetic tensor geometry}. December 11, 2026 edition. Sections 1, 2, 4 and 16.
+\bibitem{aud} K. M. R. Audenaert. \href{https://arxiv.org/abs/quant-ph/0610146}{A sharp Fannes-type inequality for the von Neumann entropy}.
+\bibitem{cvz} M. Christandl, P. Vrana and J. Zuiddam. \href{https://arxiv.org/abs/1709.07851}{Universal points in the asymptotic spectrum of tensors}.
+\bibitem{gb} M. X. Goemans and D. J. Bertsimas. \href{https://doi.org/10.1007/BF01580607}{Survivable networks, linear programming relaxations and the parsimonious property}. Math. Programming 60 (1993), 145--166.
+\bibitem{tropp} J. A. Tropp. \href{https://tropp.caltech.edu/notes/Tro21-Probability-High-LN-corr.pdf}{Probability in High Dimensions}. Theorem~10.18.
+\bibitem{vz} P. Vrana and J. Zuiddam. \href{https://arxiv.org/abs/2611.34664}{The asymptotic spectrum of tensors is connected}.
+\bibitem{naslund} E. Naslund. \href{https://arxiv.org/abs/1701.04475}{The partition rank of a tensor and $k$-right corners in $\mathbb F_q^n$}.
+\bibitem{sw} A. N. Sengupta. \href{https://math.uchicago.edu/~margalit/repthy/sengupta\%2C\%20finitegrouprepresent.pdf}{Representations of Algebras and Finite Groups}. Chapter 11, Schur--Weyl duality.
+\bibitem{vc} P. Vrana and M. Christandl. \href{https://doi.org/10.1007/s00220-017-2861-6}{Entanglement distillation from Greenberger--Horne--Zeilinger shares}. Commun. Math. Phys. 352 (2017), 621--627.
+\end{thebibliography}
+\newpage
+\normalsize
+\appendix
+\section{How the formal proof works}
+The statement in \texttt{lean/Main.lean} first obtains the optimal price
+$C$ for the fixed lengths. It then quantifies over all approximation
+sequences. The sites are one root and a nonempty finite type of other
+sites. Using ordered pairs in the LP is equivalent to the undirected
+form for a metric, since both orientations have identical costs and
+incidences. Dimensions one pad different networks to a common edge list.
+The formal statement uses natural logs and $\exp(c_j/C)$, leaving the
+dimensionless price unchanged. The integral coordinates are
+$z=2^bZ$, $g=G/2^q$ and the signed error in the code is $-2^bE$.
+
+\paragraph{The projector without classifying irreducibles.}
+Select $m$ slots and color them with at most $r$ colors. Let $J$ permute
+the slots of each color and fix the other slots. The bad space is the
+sum of the $J$-fixed spaces over all selections and colorings.
+Indeed, expansion in a basis for a common small subspace gives one
+inclusion. For the reverse inclusion, in each colored slot put the
+variable vector of that color and fix the other slots at basis vectors.
+The coefficients are orbit indicators. Each is in the span of the
+evaluations, since a linear functional annihilating every evaluation
+annihilates the polynomial coefficientwise over $\C$.
+
+In the regular representation let $W$ be the span of the functions
+invariant under right multiplication by one such $J$. The space is
+stable under both translations since the family is conjugation invariant.
+Project the point mass at the identity onto $W^\perp$, obtaining $f$.
+Translation symmetry gives centrality. The trace on $W^\perp$ of
+right translation by $p$ is $t!f(p)$, by summing diagonal entries.
+The trace is an algebraic integer. In the cyclic group generated by
+$p$, the average trace is the dimension of the invariant space. The
+generators are conjugate and the nongenerators have smaller order.
+Induction gives rationality, hence integrality.
+
+For every word $y$, a bad vector $v$ gives a function
+$p\mapsto v(y\circ p)$ in $W$. Thus the operator with coefficients
+$f$ kills the bad space. Its residual has coefficients in $W$.
+Averaging against a right-$J$-invariant function with the inverse
+permutation produces a $J$-fixed vector. Inversion leaves $f$
+unchanged, proving that the residual lies in the bad space. This
+gives the required orthogonal projector simultaneously in every dimension.
+
+\paragraph{Small denominators.}
+For $\epsilon\le1/2$, color the labels independently with $4^b$ colors.
+Delete the bad diagonals and one endpoint of each monochromatic conflict.
+At least $d/2$ labels remain in expectation, so one color class can
+retain at least $d/(2\cdot4^b)$. This suffices for the rate, although
+Lemma~\ref{low} gives a sharper finite bound. Instead of the monomial
+matrix, Lean uses a valuation ring of $\C$ above two. A nonzero common
+contraction zero can be normalized to have integral coordinates with
+one equal to one. The corresponding row forces its diagonal coefficient
+in $2^b(\D_d-E)$ to be divisible by $2^{b+q}$, impossible for an
+integer strictly between zero and $2^{b+1}$.
+\end{document}
