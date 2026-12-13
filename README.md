@@ -1,14 +1,30 @@
-# The cost of one shared label under two simultaneous errors
+# Can a cheaper network approximate a shared label?
 
-[Read the paper](laminar.pdf) · [LaTeX](laminar.tex) · [Lean theorem](lean/Main.lean) · [Reproduce the proof](FORMAL.md) · [Prior work](PRIOR_ART.md) · [Review record](REVIEW.md)
+[Read the paper](laminar.pdf) · [LaTeX](laminar.tex) · [Lean theorem](lean/Main.lean) · [Prior work](PRIOR_ART.md) · [Review record](REVIEW.md)
 
-**AI-generated research preprint · December 13, 2026 · No human peer review**
+*The cost of one shared label under two simultaneous errors* · AI-generated preprint · December 13, 2026 · No human peer review
 
-Suppose five sites need to share the same label. Four are the corners of a unit square and the fifth is its center. The center contributes nothing to the perimeter of the convex hull. Does it still cost extra to include it when a construction can use different networks and make two kinds of error?
+Four sites sit at the corners of a unit square. A fifth sits at the center. All five need to agree on the same string of bits. Putting a receiver in the middle changes nothing about the outside of the square. **Can we get that extra receiver for free if we allow errors and combine several different networks?**
 
-**Yes.** In the tensor model below, the exact asymptotic price is $(3+\sqrt{2})/2\approx 2.2071$ per bit. The planar half-perimeter bound gives $2$. The extra cost survives both errors, even if the network changes from one summand to the next.
+**No.** For long strings, the four corners cost 2 per bit. Adding the center raises the cost to about **2.2071 per bit**. This paper proves that the extra cost survives even when different networks can make different mistakes that cancel in the sum.
 
-## The result
+## What is being built?
+
+Think of a table with one index per site. An entry is 1 when all sites choose the same string and 0 otherwise. This table is the **diagonal tensor**. The building blocks are smaller tables that make just two sites agree. We call them wires. One bit of agreement across a wire costs the distance between the two sites.
+
+Sites can combine their inputs by linear maps. We also allow a sum of differently wired networks. The question is how cheap we can make the **most expensive network** in the sum. This is a measure of tensor complexity. The model does not measure how long it takes a computer to send a message.
+
+## Which earlier results does this extend?
+
+[Vrana and Christandl’s distillation theorem](https://arxiv.org/pdf/1603.03964#page=3) explains how to build an exact shared label at a rate set by the smallest cut in a network. A cut divides the sites into two groups. For one common label, every cut must carry enough capacity for that label. Buying the cheapest fractional capacities that meet all those requirements gives the **cut-cover price**. The [geometry paper](https://github.com/Hmbown/geometric-broadcast-costs) explains why that price can exceed half the perimeter.
+
+[OpenAI’s *Arithmetic tensor geometry*, Corollary 1.2](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L275-L299) gives a lower bound even with two errors at once. One error must be small compared with the target. The other can be arbitrarily large, provided every entry is divisible by a specified power of two. For the square, the planar bound sees the perimeter and gives 2 both with and without the center.
+
+That leaves a sharper question. **Under both errors, must some network still pay the entire cut-cover price?** A different network might handle each cut, so testing cuts one at a time cannot settle it. [Theorem 1](laminar.pdf#page=1) proves the full price for one shared label on any fixed finite metric space, provided the number of networks grows subexponentially in the string length and the precision condition below holds.
+
+The [follow-up on overlapping labels](https://github.com/Hmbown/overlapping-arithmetic-broadcast) asks what survives when different sites need different strings. Its 600-site example has no single receiver who sees everything.
+
+## The mathematical statement
 
 Fix a finite metric space of sites. A wire of dimension $a$ between two sites costs their distance times $\log_2 a$. Each network takes a product of such pairwise wires and applies one complex linear map per site. The target is the same index at all $k$ sites, represented by the diagonal tensor $\mathcal D_d=\sum_{i=1}^d e_i^{\otimes k}$.
 
